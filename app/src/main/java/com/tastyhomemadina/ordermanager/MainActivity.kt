@@ -59,7 +59,15 @@ class MainActivity : Activity() {
         menu.forEach { item -> val c=CheckBox(this).apply{text=item}; checks.add(c); root.addView(c) }
         val subtotal=EditText(this).apply{hint=tr("Subtotal in LKR","එකතුව රුපියල්","மொத்தம் LKR"); inputType=2}
         val discount=EditText(this).apply{hint=tr("Discount amount or %","වට්ටම මුදල හෝ %","தள்ளுபடி தொகை அல்லது %"); inputType=8194}
-        val type=Spinner(this).apply{adapter=ArrayAdapter(this,android.R.layout.simple_spinner_dropdown_item,listOf("Fixed LKR","Percentage %"))}
+        val type = Spinner(this).apply {
+    adapter = ArrayAdapter(
+        this@MainActivity,
+        android.R.layout.simple_spinner_item,
+        listOf("Fixed LKR", "Percentage %")
+    ).also {
+        it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+    }
+}
         root.addView(subtotal); root.addView(type); root.addView(discount)
         root.addView(button(tr("Save order","ඇණවුම සුරකින්න","ஆர்டரை சேமிக்கவும்")) {
             val sub=subtotal.text.toString().toDoubleOrNull() ?: 0.0
